@@ -431,6 +431,24 @@ jobs:
         run: |
           gh actions-lock --verify
 
+  security-scan-gh-actions-lockfile-review:
+    name: 🔐 Security Scan GitHub Actions Lockfile Review
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@v2.23.0
+        with:
+          egress-policy: audit
+
+      - name: Review GitHub Actions lockfile
+        uses: feresbr1/actions-lock-review@v1.0.1
+
   dependency-review:
     name: 🧩 Dependency Review (PR)
     runs-on: ubuntu-26.04
@@ -506,6 +524,7 @@ jobs:
       security-scan-osv-pr,
       security-scan-jactionlint,
       security-scan-gh-actions-lockfile,
+      security-scan-gh-actions-lockfile-review,
       dependency-review,
       secrets-scan-trufflehog,
     ]
@@ -559,6 +578,7 @@ jobs:
       security-scan-osv-push,
       security-scan-jactionlint,
       security-scan-gh-actions-lockfile,
+      security-scan-gh-actions-lockfile-review,
       secrets-scan-trufflehog
     ]
     runs-on: ubuntu-26.04
