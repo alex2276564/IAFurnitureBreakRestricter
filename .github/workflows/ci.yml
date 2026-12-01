@@ -412,9 +412,7 @@ jobs:
         uses: wahidhendrawan/KalaScan@v1.27.0
         with:
           target: .
-          fail_on_risk: "60"
-          changed_only: "true"
-          base_ref: ${{ github.event_name == 'pull_request' && 'origin/main' || github.event.before }}
+          fail_on_risk: "30"
 
   security-scan-gh-actions-lockfile:
     name: 🔐 Security Scan GitHub Actions Lockfile
