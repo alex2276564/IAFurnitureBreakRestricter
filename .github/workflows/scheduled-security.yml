@@ -138,7 +138,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.x'
+          python-version: '3.14'
 
       - name: Setup Socket Firewall
         uses: socketdev/action@v1.3.2
